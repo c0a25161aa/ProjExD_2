@@ -138,8 +138,8 @@ def main():
             kk_rct.move_ip(0,-sum_mv[1])
             vy*=-1
 
-        avx=vx*bb_accs[min(tmr//500,9)]# 時間に応じた横速度の更新
-        avy=vy*bb_accs[min(tmr//500,9)]# 時間に応じた縦速度の更新
+        avx=vx*bb_accs[min(tmr//500,9)]# 時間に応じて横速度の更新
+        avy=vy*bb_accs[min(tmr//500,9)]# 時間に応じて縦速度の更新
         bb_rct.width=bb_img.get_rect().width # 爆弾Rectの幅を更新  
         bb_rct.height=bb_img.get_rect().height# 爆弾Rectの高さを更新
         
