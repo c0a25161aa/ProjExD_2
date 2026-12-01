@@ -140,8 +140,8 @@ def main():
 
         avx=vx*bb_accs[min(tmr//500,9)]# 時間に応じた横速度の更新
         avy=vy*bb_accs[min(tmr//500,9)]# 時間に応じた縦速度の更新
-        bb_rct.width=bb_img.get_rect().width # 爆弾Rectの幅更新  
-        bb_rct.height=bb_img.get_rect().height# 爆弾Rectの高さ更新
+        bb_rct.width=bb_img.get_rect().width # 爆弾Rectの幅を更新  
+        bb_rct.height=bb_img.get_rect().height# 爆弾Rectの高さを更新
         
         screen.blit(kk_img, kk_rct)# こうかとんの描画
         screen.blit(bb_img, bb_rct)# 爆弾の描画
