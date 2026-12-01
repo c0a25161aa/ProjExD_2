@@ -104,7 +104,7 @@ def main():
         if kk_rct.colliderect(bb_rct):
                     gameover(screen)
                     return
-        screen.blit(bg_img, [0, 0]) # こうかとんと爆弾の衝突判定
+        screen.blit(bg_img, [0, 0]) # こうかとん・爆弾の衝突判定
 
         key_lst = pg.key.get_pressed()
         sum_mv = [0, 0]
