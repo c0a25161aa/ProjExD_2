@@ -72,6 +72,8 @@ def main():
         if judge_b[1]==False:
             kk_rct.move_ip(0,-sum_mv[1])
             vy*=-1
+        if kk_rct.colliderect(bb_rct):
+            return
         screen.blit(kk_img, kk_rct)
         screen.blit(bb_img, bb_rct)
         pg.display.update()
