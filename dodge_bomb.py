@@ -49,23 +49,44 @@ def gameover(screen: pg.Surface) -> None:
     pg.display.update()
     time.sleep(5)
 
+def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
+    bb_imgs=[]
+    for r in range(1, 11):
+        bb_img = pg.Surface((20*r, 20*r))
+        pg.draw.circle(bb_img, (255, 0, 0), (10*r, 10*r), 10*r)
+        bb_img.set_colorkey((0, 0, 0))
+        bb_imgs.append(bb_img)
+    bb_accs = [a for a in range(1, 11)]
+    return bb_imgs,bb_accs
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))
-    bg_img = pg.image.load("fig/pg_bg.jpg")    
+    bg_img = pg.image.load("fig/pg_bg.jpg")   
+
+    tmr = 0
+    
+    bb_img_acc=init_bb_imgs()
+    bb_imgs=bb_img_acc[0]
+    bb_accs=bb_img_acc[1]
+
     kk_img = pg.transform.rotozoom(pg.image.load("fig/3.png"), 0, 0.9)
     kk_rct = kk_img.get_rect()
     kk_rct.center = 300, 200
-    bb_img = pg.Surface((20,20))#空のSurface
+    
+    bb_img = bb_imgs[min(tmr//500,9)]#pg.Surface((20,20))#空のSurface
     pg.draw.circle(bb_img,(255,0,0),(10,10),10)#半径10の赤い円
     bb_img.set_colorkey((0,0,0))#黒い部分の透過
     bb_rct=bb_img.get_rect()#爆弾rectの取得
     bb_rct.centerx=random.randint(0,WIDTH)#横初期位置
-    bb_rct.centery=random.randint(0,HEIGHT)#縦初期位置   
+    bb_rct.centery=random.randint(0,HEIGHT)#縦初期位置
+       
     vx,vy=5,5#爆弾移動速度
+    avx=vx*bb_accs[min(tmr//500,9)]
+    avy=vy*bb_accs[min(tmr//500,9)]
     
     clock = pg.time.Clock()
-    tmr = 0
+    
+    
     while True:
         for event in pg.event.get():
             if event.type == pg.QUIT: 
@@ -92,12 +113,14 @@ def main():
             if key_lst[key]:
                 sum_mv[0]+=mv[0] #移動量
                 sum_mv[1]+=mv[1] #移動量
+
         
         kk_rct.move_ip(sum_mv)
         judge_k=check_bound(kk_rct)
         if judge_k[0]==False or judge_k[1]==False:
             kk_rct.move_ip(-sum_mv[0],-sum_mv[1])
-        bb_rct.move_ip(vx,vy)
+        bb_img = bb_imgs[min(tmr//500,9)]
+        bb_rct.move_ip(avx,avy)
         check_bound(bb_rct)
         judge_b=check_bound(bb_rct)
         if judge_b[0]==False:
@@ -106,6 +129,11 @@ def main():
         if judge_b[1]==False:
             kk_rct.move_ip(0,-sum_mv[1])
             vy*=-1
+
+        avx=vx*bb_accs[min(tmr//500,9)]
+        avy=vy*bb_accs[min(tmr//500,9)]
+        bb_rct.width=bb_img.get_rect().width   
+        bb_rct.height=bb_img.get_rect().height
         
         screen.blit(kk_img, kk_rct)
         screen.blit(bb_img, bb_rct)
